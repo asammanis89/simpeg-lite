@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Data Pegawai · SIMPEG Lite</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="page-header">
+        <div>
+          <h1>Data Pegawai</h1>
+          <p class="lead-sm">Cari, saring, dan ekspor data pegawai.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <div class="btn-group">
+            <button class="btn btn-outline-primary" id="export-xlsx"><i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Excel</button>
+            <button class="btn btn-outline-primary" id="export-pdf"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF</button>
+          </div>
+          <a class="btn btn-primary" href="/app/employee-form.html"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Pegawai</a>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <form id="filters" class="filter-bar" role="search">
+            <div>
+              <label class="form-label small" for="f-q">Cari nama / ID pegawai</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search" class="form-control" id="f-q" name="q" maxlength="100" placeholder="mis. Dewi atau DEMO-10…" />
+              </div>
+            </div>
+            <div><label class="form-label small" for="f-department">Unit kerja</label><select class="form-select" id="f-department" name="department_id"></select></div>
+            <div><label class="form-label small" for="f-type">Jenis</label><select class="form-select" id="f-type" name="employment_type"></select></div>
+            <div><label class="form-label small" for="f-status">Status</label><select class="form-select" id="f-status" name="status"></select></div>
+            <div><label class="form-label small" for="f-sort">Urutkan</label>
+              <select class="form-select" id="f-sort" name="sort">
+                <option value="name">Nama (A–Z)</option>
+                <option value="number">ID pegawai</option>
+                <option value="hire_date">TMT terbaru</option>
+                <option value="newest">Baru ditambahkan</option>
+              </select>
+            </div>
+            <div><button type="reset" class="btn btn-light w-100" id="f-reset">Reset</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-responsive">
+          <table class="table table-hover table-stack">
+            <thead>
+              <tr><th>Pegawai</th><th>Unit kerja</th><th>Jabatan</th><th>Jenis / Gol.</th><th>Status</th><th class="text-end">Aksi</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty"></div>
+        <div id="pager"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/employees.ts"></script>
+  </body>
+</html>

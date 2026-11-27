@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Profil Pegawai · SIMPEG Lite</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <nav aria-label="breadcrumb" id="crumbs" class="no-print"></nav>
+      <div id="profile"><div class="state-box"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Memuat…</span></div></div></div>
+    </div>
+
+    <!-- Shared modal for adding/editing history rows and uploading documents -->
+    <div class="modal fade" id="record-modal" tabindex="-1" aria-labelledby="record-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content" id="record-form" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="record-modal-title">Data</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="record-fields"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="record-submit">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/employee.ts"></script>
+  </body>
+</html>
