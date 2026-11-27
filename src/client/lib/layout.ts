@@ -61,7 +61,7 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
-    <div class="demo-banner" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>${DEMO_NOTICE}</div>
+    <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
     <div class="app-shell">
       <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
         <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" class="brand-icon" width="38" height="38" alt="" />
@@ -72,8 +72,7 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
               ${items
                 .filter((i) => i.section === section)
                 .map(
-                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>
-                    <i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`,
+                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`,
                 )}`,
           )}
         </nav>

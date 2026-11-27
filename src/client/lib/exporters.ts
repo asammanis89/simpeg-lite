@@ -67,7 +67,7 @@ export async function exportEmployeesPdf(rows: Row[], generatedAt: string, filte
       r.rank_grade ?? '—', r.department_name, r.position_name, statusLabel(r.status), String(r.hire_date).slice(0, 10),
     ]),
     styles: { fontSize: 8, cellPadding: 1.6 },
-    headStyles: { fillColor: [27, 66, 119], textColor: 255 },
+    headStyles: { fillColor: [12, 74, 110], textColor: 255 },
     alternateRowStyles: { fillColor: [246, 248, 252] },
     didDrawPage: () => {
       const page = doc.getNumberOfPages();
@@ -119,7 +119,7 @@ export async function exportEmployeeProfilePdf(e: Row) {
       head: [head],
       body: body.length ? body : [[{ content: 'Belum ada data', colSpan: head.length } as any]],
       styles: { fontSize: 8.5 },
-      headStyles: { fillColor: [27, 66, 119] },
+      headStyles: { fillColor: [12, 74, 110] },
     });
   };
   section('Riwayat Jabatan', ['Mulai', 'Selesai', 'Jabatan', 'Unit', 'No. SK'], e.position_histories.map((h: Row) => [String(h.start_date).slice(0, 10), h.end_date ? String(h.end_date).slice(0, 10) : 'Sekarang', h.position_name, h.department_name, h.decree_number]));

@@ -6,9 +6,11 @@ import { mountApp } from '../lib/layout';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, DoughnutController, ArcElement, Tooltip, Legend);
 Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-Chart.defaults.color = '#5b6678';
+Chart.defaults.color = '#5b6474';
+Chart.defaults.borderColor = '#e5e7eb';
 
-const PALETTE = ['#1b4277', '#e0a526', '#2f7d6d', '#8a5cc2', '#c4553b', '#4f8fd6', '#7b8799', '#b8862e'];
+// Ordered sky/ink ramp plus two distinct hues; colour is never the only carrier (legend + hidden data table).
+const PALETTE = ['#0c4a6e', '#0284c7', '#7dd3fc', '#15803d', '#a16207', '#0b0f19', '#9ca3af', '#b91c1c'];
 
 const { user } = await mountApp('dashboard');
 const body = $('#dashboard-body')!;
@@ -16,9 +18,9 @@ const body = $('#dashboard-body')!;
 type Bucket = { label: string; total: number };
 
 function statCard(icon: string, tone: string, value: number | string, label: string) {
-  return html`<div class="col-6 col-xl-3"><div class="card stat-card h-100">
-    <div class="stat-icon ${tone}"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
-    <div><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div></div></div>`;
+  void icon;
+  void tone;
+  return html`<div class="col-6 col-xl-3"><div class="card stat-card h-100"><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div></div>`;
 }
 
 /** Accessible chart: canvas for sighted users + a visually hidden data table for screen readers. */
@@ -36,7 +38,7 @@ function drawBar(id: string, rows: Bucket[], horizontal = false) {
   if (!canvas) return;
   new Chart(canvas, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Pegawai', data: rows.map((r) => r.total), backgroundColor: '#1b4277', borderRadius: 6, maxBarThickness: 36 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Pegawai', data: rows.map((r) => r.total), backgroundColor: '#0c4a6e', borderRadius: 0, maxBarThickness: 36 }] },
     options: {
       indexAxis: horizontal ? 'y' : 'x',
       maintainAspectRatio: false,
@@ -52,7 +54,7 @@ function drawDoughnut(id: string, rows: Bucket[]) {
   new Chart(canvas, {
     type: 'doughnut',
     data: { labels: rows.map((r) => r.label), datasets: [{ data: rows.map((r) => r.total), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] },
-    options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } } },
+    options: { maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } } } },
   });
 }
 
