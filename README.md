@@ -33,30 +33,33 @@ di log aktivitas.
 
 ## Alur kerjanya
 
-```mermaid
-flowchart LR
-  A[Operator kepegawaian<br/>menambah data pegawai] --> B[Riwayat jabatan,<br/>pendidikan, pelatihan]
-  B --> C[Unggah dokumen<br/>SK, ijazah, sertifikat]
-  C --> D[Dasbor & statistik<br/>terhitung otomatis]
-  D --> E[Ekspor daftar<br/>Excel / PDF]
-  A --> F[(Log aktivitas<br/>setiap perubahan)]
-  G[Pegawai] --> H[Melihat profilnya sendiri]
-```
+<img src="docs/screenshots/00-alur.webp" alt="Alur: isi data pegawai, lengkapi riwayat, simpan dokumen, pantau dasbor, ekspor laporan" width="100%">
 
-## Lihat tampilannya
+## Fitur andalan
+
+### Data pegawai yang mudah dicari
+Cari nama atau NIP, saring per unit, jenis, dan status, lalu ekspor hasilnya ke Excel atau PDF.
+
+<img src="docs/screenshots/04-data-pegawai.webp" alt="Daftar pegawai dengan pencarian, filter, dan tombol ekspor" width="100%">
+
+### Satu profil, semua riwayat
+Jabatan, pendidikan, pelatihan, dan dokumen pegawai tersusun dalam tab di satu halaman.
+
+<img src="docs/screenshots/05-profil-pegawai.webp" alt="Profil pegawai dengan tab riwayat" width="100%">
+
+### Dasbor yang dihitung otomatis
+Jumlah pegawai, sebaran per unit, jenis kepegawaian, pendidikan, dan status langsung dari data.
+
+<img src="docs/screenshots/03-dasbor-terang.webp" alt="Dasbor dalam tema terang" width="100%">
+
+## Tampilan lain
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-masuk.webp" alt="Halaman masuk dengan foto sawah dan pilihan akun demo"><br><sub><b>Halaman masuk</b> — pilih akun demo, langsung masuk.</sub></td>
-    <td width="50%"><img src="docs/screenshots/04-data-pegawai.webp" alt="Daftar pegawai dengan pencarian dan filter"><br><sub><b>Data pegawai</b> — cari, saring, urutkan, ekspor.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/05-profil-pegawai.webp" alt="Profil pegawai dengan tab riwayat jabatan, pendidikan, pelatihan, dokumen"><br><sub><b>Profil pegawai</b> — semua riwayat dalam satu halaman.</sub></td>
-    <td><img src="docs/screenshots/03-dasbor-terang.webp" alt="Dasbor dalam tema terang"><br><sub><b>Tema terang</b> — bisa diganti kapan saja.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/01-masuk.webp" alt="Halaman masuk"><br><sub><b>Halaman masuk</b> — Pilih akun demo, langsung masuk.</sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/06-hp.webp" alt="Tampilan di HP" width="240"><br><sub><b>Di HP</b> — Tampilan HP: menu samping jadi laci, tombol yang tidak muat masuk ke menu "Lainnya".</sub></td>
   </tr>
 </table>
-
-<p align="center"><img src="docs/screenshots/06-hp.webp" alt="Dasbor di layar HP" width="300"><br><sub>Tampilan HP: menu samping jadi laci, tombol yang tidak muat masuk ke menu "Lainnya".</sub></p>
 
 ## Fitur utama
 
