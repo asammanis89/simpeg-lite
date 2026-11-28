@@ -22,7 +22,7 @@ function syncChartTheme() {
 syncChartTheme();
 document.addEventListener('themechange', syncChartTheme);
 
-const PALETTE = ['#6366f1', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e', '#ec4899', '#f43f5e', '#94a3b8'];
+const PALETTE = ['#e0a526', '#3b82f6', '#10b981', '#ef4444', '#64748b', '#f97316', '#14b8a6', '#a3a3a3'];
 
 const { user } = await mountApp('dashboard');
 const body = $('#dashboard-body')!;
