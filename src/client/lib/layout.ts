@@ -3,6 +3,7 @@ import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
 import { startMotion } from './motion';
+import { startOverflowMenus } from './overflow';
 import { initTheme, themeToggleButton } from './theme';
 import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
@@ -105,6 +106,7 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
   document.body.append(...keep);
   initTheme();
   startMotion();
+  startOverflowMenus();
 
   // Mobile drawer
   const sidebar = $('#sidebar')!;
