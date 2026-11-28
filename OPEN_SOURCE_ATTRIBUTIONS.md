@@ -16,6 +16,7 @@ all listed packages are used as dependencies under their licenses.
 | jspdf-autotable | 5.0.9 | MIT | PDF tables |
 | write-excel-file | 4.1.1 | MIT | XLSX generation in the browser |
 | @fontsource/plus-jakarta-sans | 5.3.0 | OFL-1.1 (font) / MIT (package) | Self-hosted typeface |
+| gsap (+ ScrollTrigger) | 3.15.1 | GSAP Standard "No Charge" License (https://gsap.com/standard-license) | Page motion |
 
 ## Development / build / test only
 | Package | Version | License |
@@ -34,3 +35,8 @@ all listed packages are used as dependencies under their licenses.
 - PHP 8.4.28 portable (PHP License) — downloaded during the environment audit; not used by this TypeScript project.
 - MariaDB 10.4.32 from the local XAMPP install (GPL-2.0) — used only to run the test suite against a MySQL-family engine.
 - Spacefast CLI 0.10.0 (`npx spacefast`) — deployment tooling.
+
+## Photos
+| File | Author | Source | License |
+|---|---|---|---|
+| `public/img/banner.webp` | Geio Tischler | https://unsplash.com/photos/person-walking-through-green-rice-terraces-7hww7t6NLcg | Unsplash License (free use, no attribution required; credited anyway) |

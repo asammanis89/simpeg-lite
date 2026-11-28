@@ -30,6 +30,7 @@ const NAV: NavItem[] = [
   { key: 'departments', label: 'Unit Kerja', icon: 'diagram-3', href: '/app/departments.html', roles: ['admin', 'hr'], section: 'Data Master' },
   { key: 'positions', label: 'Jabatan', icon: 'briefcase', href: '/app/positions.html', roles: ['admin', 'hr'], section: 'Data Master' },
   { key: 'users', label: 'Manajemen Akun', icon: 'person-gear', href: '/app/users.html', roles: ['admin'], section: 'Administrasi' },
+  { key: 'site', label: 'Tampilan Situs', icon: 'palette-fill', href: '/app/site.html', roles: ['admin'], section: 'Administrasi' },
   { key: 'activity', label: 'Log Aktivitas', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'], section: 'Administrasi' },
   { key: 'account', label: 'Akun & Kata Sandi', icon: 'shield-lock', href: '/app/account.html', roles: ['admin', 'hr', 'employee'], section: 'Akun' },
 ];

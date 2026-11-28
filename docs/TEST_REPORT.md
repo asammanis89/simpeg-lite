@@ -63,3 +63,14 @@ found and fixed (256-parameter limit, ISO date format).
 ## 4. Not yet verified
 - Tablet viewport (768 px) was not checked: the attempt was abandoned because the shared browser tab held the user's own sign-in page.
 - Screen-reader testing with an actual screen reader was not performed.
+
+## Redesign 2 + theme + motion + Tampilan Situs (2026-11-28)
+`npm run typecheck` ✔ · `npm test` (SQLite) ✔ **57 / 57** (new: theme/count-up parsing 7, image sniffing/validation/text cleaning 5) ·
+`npm run build` ✔ · `npm audit --omit=dev` ✔ 0 vulnerabilities. MariaDB suite not re-run (no server code changed in this round).
+Browser (local, 1366 px and 375 px): light ↔ dark switch persists; headline/card/row/count-up motion completes to full opacity;
+Tampilan Situs: PNG/JPEG/WebP made in the browser accepted and shown on the public page, SVG rejected with inline error + toast,
+title saved and shown, reset clears it; no horizontal scroll at 375 px. Found and fixed: override text limit (160 → 240) shorter than a
+default text; LaporWarga staff bar wrapped at 1366 px (menu now collapses below 1440 px); images dropped outside the dropzone opened in the tab.
+Live v10 (https://simpeg-lite-demo.space.fast/): home, `/app/site`, `/theme-init.js` 200, `/api/health` ok. Console shows only the known
+Spacefast analytics request blocked by our CSP and the expected 401 from `/auth/me` when signed out.
+Not verified: screen reader, Safari/Firefox (View Transitions are Chromium-only and simply skipped elsewhere).

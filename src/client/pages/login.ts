@@ -2,9 +2,12 @@ import '../styles/app.css';
 import { api, ApiError } from '../lib/api';
 import { $, $$, withLoading } from '../lib/dom';
 import { startMotion } from '../lib/motion';
+import { applyOverrides } from '../lib/site-overrides';
 import { initTheme } from '../lib/theme';
 
 initTheme();
+// Saved banner texts are applied synchronously (before the word-by-word headline motion); the photo follows from IndexedDB.
+void applyOverrides();
 startMotion();
 
 const form = $<HTMLFormElement>('#login-form')!;

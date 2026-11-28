@@ -52,3 +52,16 @@ Ganti kata sandi akun sendiri (minimal 8 karakter, huruf dan angka). Sesi di per
 
 ## 9. Pulihkan data demo (admin, mode demo)
 Tombol di Dasbor menghapus semua perubahan dan membuat ulang data sintetis awal. Semua pengguna akan keluar.
+
+## Tampilan Situs (khusus administrator)
+Menu **Tampilan Situs** dipakai untuk mengganti banner dasbor dan halaman masuk.
+1. Pilih atau seret foto ke kotak **Foto banner**. Format JPG, PNG, atau WebP, maksimal 2 MB.
+2. Ubah **Judul** dan **Keterangan**, lalu tekan **Simpan**. Kolom yang dikosongkan kembali ke teks bawaan.
+3. Tekan **Lihat hasil** untuk membuka dasbor dan halaman masuk.
+4. **Kembalikan ke bawaan** menghapus semua perubahan.
+
+Karena ini demo publik, perubahan hanya tersimpan di browser yang Anda pakai (IndexedDB/localStorage).
+Pengunjung lain tetap melihat tampilan bawaan, dan perubahan hilang bila data situs di browser dihapus.
+
+## Tema terang dan gelap
+Tombol bulan/matahari di bagian atas mengganti tema. Pilihan disimpan di browser; kunjungan pertama mengikuti pengaturan perangkat.

@@ -71,11 +71,64 @@ function animate(root: ParentNode) {
   for (const el of fresh([...root.querySelectorAll(NUMBERS)])) countUp(el);
 }
 
+const HEADLINES = '.banner h1, .hero-card h1, .hero-banner h2, .auth-hero h1, .doc-banner h1, .page-header h1';
+const PARALLAX = '.banner, .hero-banner, .hero-card .photo, .auth-hero';
+
+/** Wraps each word of a headline in a span (text stays in reading order) and lets the words rise in one by one. */
+function revealWords(el: Element) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const texts: Text[] = [];
+  while (walker.nextNode()) texts.push(walker.currentNode as Text);
+  for (const node of texts) {
+    const parts = (node.textContent ?? '').split(/(\s+)/);
+    const frag = document.createDocumentFragment();
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) frag.append(part);
+      else {
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = part;
+        frag.append(span);
+      }
+    }
+    node.replaceWith(frag);
+  }
+  gsap.from(el.querySelectorAll('.w'), { opacity: 0, yPercent: 60, rotate: 3, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'all' });
+}
+
+/** Background photos drift slower than the page (scrubbed to scroll). */
+function parallax(root: ParentNode) {
+  for (const el of fresh([...root.querySelectorAll(PARALLAX)].map((e) => e as Element)).filter((e) => !e.closest('.modal'))) {
+    gsap.fromTo(el, { backgroundPositionY: '35%' }, { backgroundPositionY: '65%', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+}
+
+/** Material-style ripple from the pointer position on every button. */
+function ripples() {
+  document.addEventListener('pointerdown', (e) => {
+    const btn = (e.target as Element).closest?.('.btn, .theme-toggle, .pillbar a, .site-nav a, .taskbar nav a, .sidebar .nav-link');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    const size = Math.max(rect.width, rect.height) * 2;
+    dot.style.width = dot.style.height = `${size}px`;
+    dot.style.left = `${e.clientX - rect.left - size / 2}px`;
+    dot.style.top = `${e.clientY - rect.top - size / 2}px`;
+    btn.append(dot);
+    dot.addEventListener('animationend', () => dot.remove());
+  });
+}
+
 let started = false;
 /** Starts the page motion; safe to call more than once. */
 export function startMotion(root: HTMLElement = document.body) {
   if (started || reduced()) return;
   started = true;
+  ripples();
+  for (const h of fresh([...root.querySelectorAll(HEADLINES)])) revealWords(h);
+  parallax(root);
   animate(root);
   let queued = false;
   new MutationObserver(() => {
@@ -83,6 +136,8 @@ export function startMotion(root: HTMLElement = document.body) {
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
+      for (const h of fresh([...root.querySelectorAll(HEADLINES)])) revealWords(h);
+      parallax(root);
       animate(root);
       ScrollTrigger.refresh();
     });

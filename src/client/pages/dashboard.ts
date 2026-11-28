@@ -1,8 +1,9 @@
 import { ArcElement, BarController, BarElement, CategoryScale, Chart, DoughnutController, Legend, LinearScale, Tooltip } from 'chart.js';
 import { EMPLOYEE_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, GENDER_LABELS, ROLE_LABELS } from '../../shared/constants';
 import { api } from '../lib/api';
-import { $, confirmDialog, emptyState, formatDate, formatDateTime, html, setHtml, showError, toast, withLoading } from '../lib/dom';
+import { $, confirmDialog, emptyState, formatDate, formatDateTime, html, raw, setHtml, showError, toast, withLoading } from '../lib/dom';
 import { mountApp } from '../lib/layout';
+import { applyOverrides, HERO_DEFAULTS } from '../lib/site-overrides';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, DoughnutController, ArcElement, Tooltip, Legend);
 Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
@@ -21,7 +22,7 @@ function syncChartTheme() {
 syncChartTheme();
 document.addEventListener('themechange', syncChartTheme);
 
-const PALETTE = ['#3b82f6', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e', '#ec4899', '#f43f5e', '#94a3b8'];
+const PALETTE = ['#6366f1', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e', '#ec4899', '#f43f5e', '#94a3b8'];
 
 const { user } = await mountApp('dashboard');
 const body = $('#dashboard-body')!;
@@ -34,15 +35,16 @@ function statCard(icon: string, tone: string, value: number | string, label: str
     <div class="min-w-0"><div class="stat-value">${value}</div><div class="stat-label">${label}</div>${note ? html`<div class="stat-note">${note}</div>` : ''}</div></div></div>`;
 }
 
-function banner(name: string, subtitle: string) {
+/** `editableText` is false for the employee view, whose subtitle shows the employee's own position and NIP. */
+function banner(name: string, subtitle: string, editableText = true) {
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   return html`<div class="row g-3 mb-3">
-    <div class="col-lg-8"><div class="hero-banner">
+    <div class="col-lg-8"><div class="hero-banner" data-editable-bg="banner">
       <div class="eyebrow">Sistem Informasi Kepegawaian</div>
-      <h2>SIMPEG Lite — Kabupaten Contoh</h2>
-      <p>${subtitle}</p>
+      <h2 data-editable="hero_title">${HERO_DEFAULTS.hero_title}</h2>
+      <p ${editableText ? raw('data-editable="hero_text"') : ''}>${subtitle}</p>
       <div class="chips"><span>Data sintetis</span><span>Riwayat jabatan</span><span>Ekspor Excel &amp; PDF</span></div>
     </div></div>
     <div class="col-lg-4"><div class="greet-card">
@@ -117,7 +119,7 @@ async function renderStaff() {
 
   setHtml(
     body,
-    html`${banner(user.name, 'Kelola data pegawai, riwayat jabatan, pendidikan, pelatihan, dan dokumen dalam satu tempat.')}
+    html`${banner(user.name, HERO_DEFAULTS.hero_text)}
       <div class="row g-3 mb-3">
         ${statCard('people-fill', 'navy', d.totals.total, 'Total pegawai', 'seluruh status')}
         ${statCard('person-check-fill', 'green', d.totals.active, 'Pegawai aktif', d.totals.total ? `${Math.round((d.totals.active / d.totals.total) * 100)}% dari total` : '')}
@@ -154,6 +156,8 @@ async function renderStaff() {
           : ''}
       </div>`,
   );
+  // Browser-local "Tampilan Situs" overrides; texts are swapped synchronously, before the headline motion runs.
+  void applyOverrides(body);
   // Chart.js measures label widths once; wait for the web font so long unit names are not clipped.
   await document.fonts.ready;
   drawBar('chart-department', d.by_department, true);
@@ -172,7 +176,7 @@ async function renderEmployee() {
   }
   setHtml(
     body,
-    html`${banner(e.full_name, `${e.position_name} · ${e.department_name} · NIP demo ${e.employee_number}`)}
+    html`${banner(e.full_name, `${e.position_name} · ${e.department_name} · NIP demo ${e.employee_number}`, false)}
       <div class="row g-3">
         ${statCard('briefcase', 'navy', e.position_name, e.department_name)}
         ${statCard('award', 'saffron', e.rank_grade ?? '—', 'Golongan (simulasi)')}
@@ -180,6 +184,7 @@ async function renderEmployee() {
         ${statCard('folder2-open', 'red', e.document_count, 'Dokumen tersimpan')}
       </div>`,
   );
+  void applyOverrides(body);
 }
 
 try {

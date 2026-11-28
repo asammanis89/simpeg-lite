@@ -1,3 +1,9 @@
+> **Update 2026-11-28 (supersedes the direction below).** The user rejected the minimal/editorial look and chose a style from Pinterest
+> references, then asked for a colour pass from Pinterest palettes. Current implementation: `src/client/styles/app.css` (light + dark tokens),
+> `src/client/lib/theme.ts` + `public/theme-init.js` (theme switch), `src/client/lib/motion.ts` + CSS (GSAP motion: headline word reveal,
+> card reveal, row stagger, count-up, photo parallax, ripple, page view transitions, modal/toast/shake/pop; off under reduced motion),
+> `src/client/lib/site-overrides.ts` (admin "Tampilan Situs", browser-only). See the master `DEVELOPMENT_STANDARDS.md` table for the palette.
+
 # SIMPEG Lite — Design System "Swiss Register"
 
 Redesigned 2026-11-27. Source of direction: `design-system/simpeg-lite/MASTER.md` (ui-ux-pro-max: Minimalism & Swiss Style,
