@@ -406,3 +406,5 @@ body, [data-bs-theme='light'] body { background: var(--bg); }
 .page-header > div:has(> .btn), .card-header:has(> .btn) { flex-wrap: wrap; }
 /* Screen-reader chart tables: tables ignore width:1px, which widened phone layouts. */
 table.visually-hidden { display: block !important; }
+/* The ripple rule sets .theme-toggle to position: relative; keep the sign-in toggle pinned to its corner. */
+.theme-toggle.auth-theme { position: absolute; }
