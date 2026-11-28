@@ -1,26 +1,56 @@
 import { ArcElement, BarController, BarElement, CategoryScale, Chart, DoughnutController, Legend, LinearScale, Tooltip } from 'chart.js';
-import { EMPLOYEE_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, GENDER_LABELS } from '../../shared/constants';
+import { EMPLOYEE_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, GENDER_LABELS, ROLE_LABELS } from '../../shared/constants';
 import { api } from '../lib/api';
 import { $, confirmDialog, emptyState, formatDate, formatDateTime, html, setHtml, showError, toast, withLoading } from '../lib/dom';
 import { mountApp } from '../lib/layout';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, DoughnutController, ArcElement, Tooltip, Legend);
 Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-Chart.defaults.color = '#5b6474';
-Chart.defaults.borderColor = '#e5e7eb';
 
-// Ordered sky/ink ramp plus two distinct hues; colour is never the only carrier (legend + hidden data table).
-const PALETTE = ['#0c4a6e', '#0284c7', '#7dd3fc', '#15803d', '#a16207', '#0b0f19', '#9ca3af', '#b91c1c'];
+/** Chart colours follow the theme (CSS variables --chart-text / --chart-grid / --chart-surface). */
+function syncChartTheme() {
+  const css = getComputedStyle(document.body);
+  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  Chart.defaults.color = v('--chart-text', '#5e6b88');
+  Chart.defaults.borderColor = v('--chart-grid', '#e4e9f5');
+  for (const chart of Object.values(Chart.instances)) {
+    if ((chart.config as { type?: string }).type === 'doughnut') for (const ds of chart.data.datasets) (ds as { borderColor?: string }).borderColor = v('--chart-surface', '#ffffff');
+    chart.update();
+  }
+}
+syncChartTheme();
+document.addEventListener('themechange', syncChartTheme);
+
+const PALETTE = ['#3b82f6', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e', '#ec4899', '#f43f5e', '#94a3b8'];
 
 const { user } = await mountApp('dashboard');
 const body = $('#dashboard-body')!;
 
 type Bucket = { label: string; total: number };
 
-function statCard(icon: string, tone: string, value: number | string, label: string) {
-  void icon;
-  void tone;
-  return html`<div class="col-6 col-xl-3"><div class="card stat-card h-100"><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div></div>`;
+function statCard(icon: string, tone: string, value: number | string, label: string, note = '') {
+  return html`<div class="col-6 col-xl-3"><div class="stat-card ${tone} h-100">
+    <div class="stat-icon"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
+    <div class="min-w-0"><div class="stat-value">${value}</div><div class="stat-label">${label}</div>${note ? html`<div class="stat-note">${note}</div>` : ''}</div></div></div>`;
+}
+
+function banner(name: string, subtitle: string) {
+  const hour = new Date().getHours();
+  const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+  const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return html`<div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="hero-banner">
+      <div class="eyebrow">Sistem Informasi Kepegawaian</div>
+      <h2>SIMPEG Lite — Kabupaten Contoh</h2>
+      <p>${subtitle}</p>
+      <div class="chips"><span>Data sintetis</span><span>Riwayat jabatan</span><span>Ekspor Excel &amp; PDF</span></div>
+    </div></div>
+    <div class="col-lg-4"><div class="greet-card">
+      <div><div class="date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>${today}</div>
+      <div class="hello">${greet}, ${name.split(' ')[0]}</div><div class="small" style="color:#c7d2fe">${ROLE_LABELS[user.role]}</div></div>
+      <a class="btn btn-light btn-sm align-self-start mt-3" href="${user.role === 'employee' ? '/app/employee.html?me=1' : '/app/employees.html'}">${user.role === 'employee' ? 'Buka profil saya' : 'Kelola data pegawai'} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+    </div></div>
+  </div>`;
 }
 
 /** Accessible chart: canvas for sighted users + a visually hidden data table for screen readers. */
@@ -38,7 +68,7 @@ function drawBar(id: string, rows: Bucket[], horizontal = false) {
   if (!canvas) return;
   new Chart(canvas, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Pegawai', data: rows.map((r) => r.total), backgroundColor: '#0c4a6e', borderRadius: 0, maxBarThickness: 36 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Pegawai', data: rows.map((r) => r.total), backgroundColor: rows.map((_, i) => PALETTE[i % PALETTE.length]), borderRadius: 8, maxBarThickness: 36 }] },
     options: {
       indexAxis: horizontal ? 'y' : 'x',
       maintainAspectRatio: false,
@@ -53,8 +83,8 @@ function drawDoughnut(id: string, rows: Bucket[]) {
   if (!canvas) return;
   new Chart(canvas, {
     type: 'doughnut',
-    data: { labels: rows.map((r) => r.label), datasets: [{ data: rows.map((r) => r.total), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] },
-    options: { maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } } } },
+    data: { labels: rows.map((r) => r.label), datasets: [{ data: rows.map((r) => r.total), backgroundColor: PALETTE, borderWidth: 3, borderColor: getComputedStyle(document.body).getPropertyValue('--chart-surface').trim() || '#0f1d40' }] },
+    options: { maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 14 } } } },
   });
 }
 
@@ -87,11 +117,12 @@ async function renderStaff() {
 
   setHtml(
     body,
-    html`<div class="row g-3 mb-3">
-        ${statCard('people', 'navy', d.totals.total, 'Total pegawai')}
-        ${statCard('person-check', 'green', d.totals.active, 'Pegawai aktif')}
-        ${statCard('diagram-3', 'saffron', d.totals.departments, 'Unit kerja')}
-        ${statCard('hourglass-split', 'red', d.totals.retiring_12_months, 'Pensiun ≤ 12 bulan*')}
+    html`${banner(user.name, 'Kelola data pegawai, riwayat jabatan, pendidikan, pelatihan, dan dokumen dalam satu tempat.')}
+      <div class="row g-3 mb-3">
+        ${statCard('people-fill', 'navy', d.totals.total, 'Total pegawai', 'seluruh status')}
+        ${statCard('person-check-fill', 'green', d.totals.active, 'Pegawai aktif', d.totals.total ? `${Math.round((d.totals.active / d.totals.total) * 100)}% dari total` : '')}
+        ${statCard('diagram-3-fill', 'saffron', d.totals.departments, 'Unit kerja', 'organisasi fiktif')}
+        ${statCard('hourglass-split', 'red', d.totals.retiring_12_months, 'Pensiun ≤ 12 bulan*', 'simulasi')}
       </div>
       <div class="row g-3 mb-3">
         ${chartCard('chart-department', 'Pegawai per unit kerja', d.by_department, 'col-lg-7')}
@@ -141,11 +172,7 @@ async function renderEmployee() {
   }
   setHtml(
     body,
-    html`<div class="card mb-3"><div class="card-body profile-head">
-        <div><div class="text-muted small">Selamat datang,</div><div class="h4 mb-1">${e.full_name}</div>
-        <div class="mono text-muted">${e.employee_number}</div></div>
-        <a class="btn btn-primary ms-auto" href="/app/employee.html?me=1"><i class="bi bi-person-vcard me-1" aria-hidden="true"></i>Lihat profil lengkap</a>
-      </div></div>
+    html`${banner(e.full_name, `${e.position_name} · ${e.department_name} · NIP demo ${e.employee_number}`)}
       <div class="row g-3">
         ${statCard('briefcase', 'navy', e.position_name, e.department_name)}
         ${statCard('award', 'saffron', e.rank_grade ?? '—', 'Golongan (simulasi)')}

@@ -1,6 +1,11 @@
 import '../styles/app.css';
 import { api, ApiError } from '../lib/api';
 import { $, $$, withLoading } from '../lib/dom';
+import { startMotion } from '../lib/motion';
+import { initTheme } from '../lib/theme';
+
+initTheme();
+startMotion();
 
 const form = $<HTMLFormElement>('#login-form')!;
 const alertBox = $('#login-alert')!;

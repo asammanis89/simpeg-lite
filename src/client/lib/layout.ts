@@ -2,6 +2,8 @@ import '../styles/app.css';
 import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
+import { startMotion } from './motion';
+import { initTheme, themeToggleButton } from './theme';
 import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
 export interface CurrentUser {
@@ -72,16 +74,18 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
               ${items
                 .filter((i) => i.section === section)
                 .map(
-                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`,
+                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}><i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`,
                 )}`,
           )}
         </nav>
-        <div class="sidebar-footer">Portofolio · data sintetis<br />v0.1</div>
+        <div class="sidebar-footer"><div class="fw-bold mb-1 sf-title">Demo portofolio</div>Data pegawai sintetis. Tidak terhubung dengan sistem pemerintah mana pun.</div>
       </aside>
       <div class="main">
         <header class="topbar">
           <button class="btn btn-light d-lg-none" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><i class="bi bi-list fs-5"></i></button>
+          <div class="today d-none d-md-flex"><i class="bi bi-calendar3" aria-hidden="true"></i>${new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
           <div class="ms-auto d-flex align-items-center gap-2">
+            ${themeToggleButton()}
             <div class="text-end d-none d-sm-block lh-sm">
               <div class="fw-semibold small">${user.name}</div>
               <div class="text-muted" style="font-size:.75rem">${ROLE_LABELS[user.role]}</div>
@@ -98,6 +102,8 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
   main.append(pageContent);
   pageContent.hidden = false;
   document.body.append(...keep);
+  initTheme();
+  startMotion();
 
   // Mobile drawer
   const sidebar = $('#sidebar')!;
