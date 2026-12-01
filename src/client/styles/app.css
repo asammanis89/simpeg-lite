@@ -408,3 +408,9 @@ body, [data-bs-theme='light'] body { background: var(--bg); }
 table.visually-hidden { display: block !important; }
 /* The ripple rule sets .theme-toggle to position: relative; keep the sign-in toggle pinned to its corner. */
 .theme-toggle.auth-theme { position: absolute; }
+
+/* Layout audit 2026-12-01: no clipped labels, no sideways page scroll. */
+/* Menu links never shrink: a link that does not fit moves into "Lainnya" instead of being cut. */
+:where(.pillbar, .site-nav, [data-overflow]) > a { flex-shrink: 0; }
+/* Keeps absolutely positioned helpers (visually-hidden header labels) inside the table's scroll area. */
+.table-responsive { position: relative; }
