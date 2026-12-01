@@ -9,7 +9,7 @@
 
 Aplikasi web kepegawaian: data pegawai, riwayat jabatan, pendidikan, pelatihan, dokumen, statistik, dan ekspor Excel/PDF.
 
-[**Coba demo langsung →**](https://simpeg-lite-demo.space.fast/) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
+[**Coba demo langsung →**](https://simpeg-lite-demo.space.fast/) &nbsp;·&nbsp; [Tentang aplikasi](https://simpeg-lite-demo.space.fast/tentang.html) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
 
 ![Demo live](https://img.shields.io/badge/demo-live-E0A526?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-262626?style=flat-square&logo=typescript&logoColor=white)
