@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 // Multi-page app: index.html (login) + every page in app/.
 const pages = Object.fromEntries([
   ['index', resolve(import.meta.dirname, 'index.html')],
+  ['tentang', resolve(import.meta.dirname, 'tentang.html')],
   ...readdirSync(resolve(import.meta.dirname, 'app'))
     .filter((f) => f.endsWith('.html'))
     .map((f) => [`app/${f.replace('.html', '')}`, resolve(import.meta.dirname, 'app', f)]),

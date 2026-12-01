@@ -80,7 +80,8 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'h
                 )}`,
           )}
         </nav>
-        <div class="sidebar-footer"><div class="fw-bold mb-1 sf-title">Demo portofolio</div>Data pegawai sintetis. Tidak terhubung dengan sistem pemerintah mana pun.</div>
+        <div class="sidebar-footer"><div class="fw-bold mb-1 sf-title">Demo portofolio</div>Data pegawai sintetis. Tidak terhubung dengan sistem pemerintah mana pun.
+          <a class="d-inline-block mt-2 fw-semibold text-decoration-none" href="/tentang.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Tentang aplikasi</a></div>
       </aside>
       <div class="main">
         <header class="topbar">
